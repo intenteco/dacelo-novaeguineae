@@ -1,0 +1,43 @@
+{
+  "schema": "synth.jobs/v1",
+  "items": [
+    {
+      "id": "dacelo-novaeguineae-taxon-ttl",
+      "kind": "compile",
+      "title": "Dacelo novaeguineae taxon & biophysical Turtle",
+      "source_path": "eco-intent/dacelo-novaeguineae/ontology/taxon.ttl",
+      "out_q42": "intenteco-dnov-13a-taxon.q42",
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794984600,
+      "updated_at": 1794984992,
+      "next_run_at": 0,
+      "last_run_at": 1794984992,
+      "last_status": "ok",
+      "last_sha256": "11245719ea105417692219c7c30107f93002807711c9765f0d0af9c749ad5a9a",
+      "last_q42": "C:\\github\\eco-intent\\dacelo-novaeguineae\\dist\\taxon.q42",
+      "production_q42": "C:\\github\\synth\\production\\intenteco-dnov-13a-taxon.q42",
+      "quin_count": 618,
+      "run_count": 1
+    },
+    {
+      "id": "dacelo-novaeguineae-index-ttl",
+      "kind": "compile",
+      "title": "Dacelo novaeguineae DCAT index Turtle",
+      "source_path": "eco-intent/dacelo-novaeguineae/ontology/index.ttl",
+      "out_q42": "intenteco-dnov-13a-index.q42",
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794984600,
+      "updated_at": 1794984993,
+      "next_run_at": 0,
+      "last_run_at": 1794984993,
+      "last_status": "ok",
+      "last_sha256": "6bcf3a17e86073abdb5d26b7f59fe9c881851c421cc1e86acd2f01ab92af4819",
+      "last_q42": "C:\\github\\eco-intent\\dacelo-novaeguineae\\dist\\index.q42",
+      "production_q42": "C:\\github\\synth\\production\\intenteco-dnov-13a-index.q42",
+      "quin_count": 70,
+      "run_count": 1
+    }
+  ]
+}

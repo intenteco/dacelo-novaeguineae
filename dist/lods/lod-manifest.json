@@ -1,0 +1,102 @@
+{
+  "schema": "intenteco.lod-manifest/v1",
+  "slug": "dacelo-novaeguineae",
+  "did": "did:q42:taxon:dacelo_novaeguineae",
+  "kingdom": "fauna",
+  "source_10d": {
+    "file": "dacelo-novaeguineae.10d",
+    "bytes": 346248,
+    "sha256": "81eaf882df7cb1aeef8251bf5df1443ae3d402ca3e30473dbd7d7c7f350fc065",
+    "vertices": 11767,
+    "triangles": 23046,
+    "bounds_min": [
+      -0.2343900054693222,
+      0.0,
+      -0.15724000334739685
+    ],
+    "bounds_max": [
+      0.24264000356197357,
+      0.4404900074005127,
+      0.16599999368190765
+    ]
+  },
+  "synth_hmc": "C:\\github\\synth\\production\\intenteco-lod-dacelo-novaeguineae-1795048126-bc14dd.hmc",
+  "synth_export_dir": "C:\\github\\synth\\production\\intenteco-lod-dacelo-novaeguineae-1795048126-bc14dd",
+  "lods": {
+    "lod0": {
+      "bytes": 303284,
+      "sha256": "2d2d7fb69c4dd3448a467f7470509ef4b9eecf5ff3fa1366a16c5e40d3ab52d5",
+      "vertices": 11767,
+      "triangles": 23046,
+      "bounds_min": [
+        -0.2343900054693222,
+        0.0,
+        -0.15724000334739685
+      ],
+      "bounds_max": [
+        0.24264000356197357,
+        0.4404900074005127,
+        0.16599999368190765
+      ],
+      "sections": [
+        "QuantizedMesh",
+        "FieldSidecar",
+        "SurfaceReading"
+      ],
+      "file": "dacelo-novaeguineae-lod0.10d",
+      "distance_band_m": "0-25m",
+      "local_url": "/intenteco/dacelo-novaeguineae/dist/lods/dacelo-novaeguineae-lod0.10d",
+      "remote_url": "https://raw.githubusercontent.com/intenteco/dacelo-novaeguineae/main/dist/lods/dacelo-novaeguineae-lod0.10d"
+    },
+    "lod1": {
+      "bytes": 96800,
+      "sha256": "5d6a9ac51f86da6ac3c0fb884282673e93fed1dce06dd774688b00d156ed31f6",
+      "vertices": 3810,
+      "triangles": 7200,
+      "bounds_min": [
+        -0.2343900054693222,
+        0.0,
+        -0.15724000334739685
+      ],
+      "bounds_max": [
+        0.24204443395137787,
+        0.4403589963912964,
+        0.16599999368190765
+      ],
+      "sections": [
+        "QuantizedMesh",
+        "FieldSidecar",
+        "SurfaceReading"
+      ],
+      "file": "dacelo-novaeguineae-lod1.10d",
+      "distance_band_m": "25-90m",
+      "local_url": "/intenteco/dacelo-novaeguineae/dist/lods/dacelo-novaeguineae-lod1.10d",
+      "remote_url": "https://raw.githubusercontent.com/intenteco/dacelo-novaeguineae/main/dist/lods/dacelo-novaeguineae-lod1.10d"
+    },
+    "lod2": {
+      "bytes": 30648,
+      "sha256": "61de981d706ad712fd5eb43cd7ffe28b076a9b401b8bc8d359435e956addab87",
+      "vertices": 1228,
+      "triangles": 2200,
+      "bounds_min": [
+        -0.23181301355361938,
+        0.0,
+        -0.15465550124645233
+      ],
+      "bounds_max": [
+        0.1733037531375885,
+        0.4388197660446167,
+        0.16599999368190765
+      ],
+      "sections": [
+        "QuantizedMesh",
+        "FieldSidecar",
+        "SurfaceReading"
+      ],
+      "file": "dacelo-novaeguineae-lod2.10d",
+      "distance_band_m": ">90m",
+      "local_url": "/intenteco/dacelo-novaeguineae/dist/lods/dacelo-novaeguineae-lod2.10d",
+      "remote_url": "https://raw.githubusercontent.com/intenteco/dacelo-novaeguineae/main/dist/lods/dacelo-novaeguineae-lod2.10d"
+    }
+  }
+}

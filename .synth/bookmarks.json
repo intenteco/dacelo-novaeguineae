@@ -1,0 +1,145 @@
+{
+  "schema": "synth.semantic-bookmarks/v1",
+  "items": [
+    {
+      "id": "afd-dacelo-novaeguineae",
+      "url": "https://biodiversity.org.au/afd/taxa/1fc76c4d-4830-4129-9b86-1c7e944c3c50",
+      "kind": "taxon_authority",
+      "title": "Australian Faunal Directory (AFD) — Dacelo novaeguineae (Hermann, 1783)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "ala-dacelo-novaeguineae",
+      "url": "https://bie.ala.org.au/species/https://biodiversity.org.au/afd/taxa/1fc76c4d-4830-4129-9b86-1c7e944c3c50",
+      "kind": "species_profile",
+      "title": "Atlas of Living Australia (ALA) — Dacelo novaeguineae (Laughing Kookaburra)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "ala-bie-ws-dacelo-novaeguineae",
+      "url": "https://bie-ws.ala.org.au/ws/species/https://biodiversity.org.au/afd/taxa/1fc76c4d-4830-4129-9b86-1c7e944c3c50.json",
+      "kind": "api",
+      "title": "Atlas of Living Australia (ALA) BIE JSON endpoint — Dacelo novaeguineae",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "gbif-dacelo-novaeguineae",
+      "url": "https://www.gbif.org/species/2475648",
+      "kind": "taxon_backbone",
+      "title": "GBIF Backbone — Dacelo novaeguineae (Hermann, 1783) [verified speciesKey 2475648, genusKey 2475646, familyKey 2984]",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "ncbi-dacelo-novaeguineae",
+      "url": "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/8939/",
+      "kind": "taxonomy_molecular",
+      "title": "NCBI Taxonomy — Dacelo novaeguineae (TaxID 8939; genus Dacelo TaxID 8938)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "birdlife-australia-laughing-kookaburra",
+      "url": "https://birdlife.org.au/bird-profiles/laughing-kookaburra/",
+      "kind": "ornithology_authority",
+      "title": "BirdLife Australia — Laughing Kookaburra (Dacelo novaeguineae) species profile",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "birdlife-datazone-laughing-kookaburra",
+      "url": "https://datazone.birdlife.org/species/factsheet/laughing-kookaburra-dacelo-novaeguineae",
+      "kind": "ornithology_factsheet",
+      "title": "BirdLife International DataZone — Laughing Kookaburra (Dacelo novaeguineae, Species ID 22683189)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "nsw-npws-kookaburra",
+      "url": "https://www.nationalparks.nsw.gov.au/plants-and-animals/kookaburra",
+      "kind": "regional_profile",
+      "title": "NSW NPWS — Laughing Kookaburra profile (habitat, hollow/termite-mound nesting, cooperative breeding)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "australian-museum-laughing-kookaburra",
+      "url": "https://australian.museum/learn/animals/birds/laughing-kookaburra/",
+      "kind": "museum_profile",
+      "title": "Australian Museum — Laughing Kookaburra (plumage, bill, diet, breeding & voice)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "nsw-bionet",
+      "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/biodiversity/nsw-bionet",
+      "kind": "biodiversity_atlas",
+      "title": "NSW BioNet Atlas",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "vic-biodiversity-atlas",
+      "url": "https://vba.biodiversity.vic.gov.au/",
+      "kind": "biodiversity_atlas",
+      "title": "Victorian Biodiversity Atlas (DEECA) — Dacelo novaeguineae occurrence records",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "ebird-laukoo1",
+      "url": "https://ebird.org/species/laukoo1",
+      "kind": "citizen_science_checklist",
+      "title": "eBird — Laughing Kookaburra (Dacelo novaeguineae, species code laukoo1)",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "tern-ontology",
+      "url": "https://w3id.org/tern/ontologies/tern/",
+      "kind": "ontology",
+      "title": "TERN Ontology",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    },
+    {
+      "id": "local-contexts-tk-bc",
+      "url": "https://localcontexts.org/ontology/tk-bc.ttl#",
+      "kind": "biocultural_ontology",
+      "title": "Local Contexts Traditional Knowledge (TK) & Biocultural (BC) Labels Ontology",
+      "requires_api_key": false,
+      "auth": "none",
+      "created_at": 1794984600,
+      "updated_at": 1794984600
+    }
+  ]
+}

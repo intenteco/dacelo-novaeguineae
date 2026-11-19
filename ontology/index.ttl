@@ -1,0 +1,97 @@
+# Dacelo novaeguineae (Hermann, 1783) — DCAT Dataset & Package Distribution Manifest
+# Work-Packet: ECO-WP-13A (IntentEco South-Eastern Australia Species Cohort)
+
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix dwc:    <http://rs.tdwg.org/dwc/terms/> .
+@prefix uberon: <http://purl.obolibrary.org/obo/UBERON_> .
+@prefix odrl:   <http://www.w3.org/ns/odrl/2/> .
+@prefix qualia: <urn:qualia:taxon:> .
+@prefix q42:    <urn:qualia:q42:> .
+@prefix rel:    <urn:qualia:release:dacelo-novaeguineae:> .
+@prefix member: <urn:qualia:member:dacelo-novaeguineae:> .
+
+qualia:dacelo_novaeguineae a dcat:Dataset ;
+    dct:title "Dacelo novaeguineae (Laughing Kookaburra) Species Hypermedia Dataset"@en ;
+    dct:description "Authoritative taxonomic, halcyonine UBERON anatomical, bicolored dagger-bill/crested-head, azure-spangled wing & 12-rectrix tail, syndactylous perching foot, 24-joint alcedinid_avian rig, dual-voice syrinx, InstanceState64 ontogeny, woodland ambush ecology, and Gugubarra/Country dataset for Dacelo novaeguineae (Hermann, 1783) across South-Eastern Australia."@en ;
+    dct:identifier <urn:qualia:taxon:dacelo_novaeguineae> , <did:q42:taxon:dacelo_novaeguineae> ;
+    odrl:hasPolicy "SocialPermissiveCommons" ;
+    dct:hasPart member:taxon-ttl ,
+                member:taxon-q42 ,
+                member:index-q42 ,
+                member:claims-ledger ,
+                member:organ-head-bill ,
+                member:organ-thorax-wings-tail ,
+                member:organ-feet-osteology-myology-syrinx ,
+                member:cad-vibe-planned ,
+                member:hmc-package-planned .
+
+member:taxon-ttl a dcat:Distribution ;
+    dct:title "Taxon & Biophysical Ontology Source (Turtle 1.1)"@en ;
+    dct:format "text/turtle" ;
+    dcat:accessURL <file:ontology/taxon.ttl> ;
+    q42:lifecycleStatus "authored_eco_wp_13a" .
+
+member:taxon-q42 a dcat:Distribution ;
+    dct:title "Sealed Taxon & Biophysical NQuin Volume (.q42)"@en ;
+    dct:format "application/vnd.qualia.q42" ;
+    dcat:accessURL <file:dist/taxon.q42> ;
+    prov:wasDerivedFrom member:taxon-ttl ;
+    q42:lifecycleStatus "compiled_eco_wp_13a" .
+
+member:index-q42 a dcat:Distribution ;
+    dct:title "Sealed DCAT Package Index NQuin Volume (.q42)"@en ;
+    dct:format "application/vnd.qualia.q42" ;
+    dcat:accessURL <file:dist/index.q42> ;
+    q42:lifecycleStatus "compiled_eco_wp_13a" .
+
+member:claims-ledger a dcat:Distribution ;
+    dct:title "Pinned 193-Row Model Production Claims Ledger (catalogue 2026-10-24.2 + VERT-01..VERT-14)"@en ;
+    dct:format "application/json" ;
+    dcat:accessURL <file:dossier/claims.json> ;
+    q42:catalogueVersion "2026-10-24.2" ;
+    q42:catalogueSha256 "c0cb76151bf5d0776afaae4d59d7427efb65633bf359d3f4c2bda83c361c91cb" ;
+    q42:lifecycleStatus "initialized_eco_wp_13a" .
+
+member:organ-head-bill a dcat:Distribution ;
+    dct:title "Anatomical Subsystem A — Heavy Bicolored Dagger Bill & Crested Head (UBERON:0000975 / UBERON:0000168)"@en ;
+    q42:uberonRoot "UBERON:0000975" ;
+    q42:subsystemList "UBERON:0000975, UBERON:0000168, UBERON:0003129, UBERON:0000970, UBERON:0000019" ;
+    q42:lifecycleStatus "ontology_defined_cad_pending_eco_wp_13b" .
+
+member:organ-thorax-wings-tail a dcat:Distribution ;
+    dct:title "Anatomical Subsystem B — Avian Thorax, Azure-Spangled Folded Wings & 12-Rectrix Barred Tail (UBERON:0001130 / UBERON:0000982 / UBERON:0010364)"@en ;
+    q42:uberonRoot "UBERON:0001130" ;
+    q42:subsystemList "UBERON:0001130, UBERON:0000982, UBERON:0010364, UBERON:0000023, UBERON:0000019, UBERON:0003999" ;
+    q42:lifecycleStatus "ontology_defined_cad_pending_eco_wp_13b" .
+
+member:organ-feet-osteology-myology-syrinx a dcat:Distribution ;
+    dct:title "Anatomical Subsystem C — Syndactyl Perching Feet, 24-Joint Avian Osteology, Myology & Dual-Voice Syrinx (UBERON:0002103 / UBERON:0001434 / UBERON:0001630 / UBERON:0010008)"@en ;
+    q42:uberonRoot "UBERON:0001434" ;
+    q42:subsystemList "UBERON:0002103, UBERON:0002387, UBERON:0001434, UBERON:0002204, UBERON:0002228, UBERON:0006608, UBERON:0004743, UBERON:0001271, UBERON:0007330, UBERON:0007331, UBERON:0004775, UBERON:0001630, UBERON:0002356, UBERON:0003662, UBERON:0001388, UBERON:0014796, UBERON:0010008" ;
+    q42:lifecycleStatus "ontology_defined_cad_pending_eco_wp_13b" .
+
+member:cad-vibe-planned a dcat:Distribution ;
+    dct:title "Master 3-Layer VibeScript Zoological CAD Source (ECO-WP-13B Pending)"@en ;
+    dct:format "text/x-vibescript" ;
+    dcat:accessURL <file:source/dacelo-novaeguineae.vibe> ;
+    q42:lifecycleStatus "pending_eco_wp_13b" .
+
+member:hmc-package-planned a dcat:Distribution ;
+    dct:title "Verified Hypermedia Container (.hmc) + 10D Manifold + EMF + QAC (ECO-WP-13B Pending)"@en ;
+    dct:format "application/vnd.qualia.hmc" ;
+    dcat:accessURL <file:dist/dacelo-novaeguineae.hmc> ;
+    q42:lifecycleStatus "pending_eco_wp_13b" .
+
+rel:working a dcat:Dataset ;
+    dct:isVersionOf qualia:dacelo_novaeguineae ;
+    dct:identifier "working-eco-wp-13a" ;
+    rdfs:comment "Single species HMC architecture: individuals instantiate Dacelo novaeguineae via InstanceState64 (seed, ontogenetic_age_norm, height_scale, site_vigor, environmental_stress) across stages {hollow_nestling, fledgling_short_bill, helper_subadult, adult_female_buff_rump, adult_male_blue_rump}."@en .
+
+qualia:dacelo_novaeguineae_template a rdfs:Class ;
+    rdfs:label "Dacelo novaeguineae Organism Template (InstanceState64)"@en ;
+    rdfs:comment "Organism template distinct from taxon concept, regional occurrence records, synthetic scene instances, and profile depictions (film, open_world_game, cartoon)."@en .
