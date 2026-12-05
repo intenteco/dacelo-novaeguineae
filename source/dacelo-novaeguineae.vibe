@@ -1065,12 +1065,6 @@ let m_myo_syrinx = capability.invoke("hypermedia.manifold.loft", {
 let assembly = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
     title: "Dacelo novaeguineae (Hermann, 1783) — 3-Layer Halcyonine Zoological CAD",
     parts: [
-        { key: "eucalypt_perch_base", mesh: m_eucalypt_perch_base, semantic_id: "ENVO:01000220#eucalypt_perch_base", color: [0.540, 0.510, 0.450, 1.0], roughness: 0.80, metallic: 0.00, shading: "smooth" },
-        { key: "eucalypt_perch_branch", mesh: m_eucalypt_perch_branch, semantic_id: "PO:0025073#eucalypt_perch_branch", color: [0.580, 0.560, 0.500, 1.0], roughness: 0.76, metallic: 0.00, shading: "smooth" },
-        { key: "eucalypt_perch_twig", mesh: m_eucalypt_twig, semantic_id: "PO:0025073#eucalypt_perch_twig", color: [0.540, 0.490, 0.400, 1.0], roughness: 0.78, metallic: 0.00, shading: "smooth" },
-        { key: "eucalypt_leaf_0", mesh: m_eucalypt_leaf_0, semantic_id: "PO:0025034#eucalypt_leaf_0", color: [0.320, 0.440, 0.270, 1.0], roughness: 0.58, metallic: 0.00, shading: "smooth" },
-        { key: "eucalypt_leaf_1", mesh: m_eucalypt_leaf_1, semantic_id: "PO:0025034#eucalypt_leaf_1", color: [0.320, 0.440, 0.270, 1.0], roughness: 0.58, metallic: 0.00, shading: "smooth" },
-        { key: "eucalypt_leaf_2", mesh: m_eucalypt_leaf_2, semantic_id: "PO:0025034#eucalypt_leaf_2", color: [0.320, 0.440, 0.270, 1.0], roughness: 0.58, metallic: 0.00, shading: "smooth" },
         { key: "axial_breast_belly", mesh: m_axial_breast_belly, semantic_id: "UBERON:0000982#axial_breast_belly", color: [0.910, 0.890, 0.840, 1.0], roughness: 0.78, metallic: 0.01, shading: "smooth" },
         { key: "dorsal_mantle", mesh: m_dorsal_mantle, semantic_id: "UBERON:0000019#dorsal_mantle", color: [0.250, 0.170, 0.120, 1.0], roughness: 0.76, metallic: 0.01, shading: "smooth" },
         { key: "nuchal_white_collar", mesh: m_nuchal_white_collar, semantic_id: "UBERON:0000019#nuchal_white_collar", color: [0.930, 0.910, 0.860, 1.0], roughness: 0.78, metallic: 0.01, shading: "smooth" },
@@ -1156,150 +1150,6 @@ let assembly = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
     ]
 });
 
-// Two-Bone IK Perch Contacts + NLA Laugh Chorus / Prey-Bashing / Wing Launch + Avian PGA Rig
-let leg_ik_left = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
-    root: [-0.034, 0.200, 0.010],
-    target: [-0.032, 0.157, 0.025],
-    pole: [-0.042, 0.178, -0.025],
-    upper_length: 0.026,
-    lower_length: 0.024
-});
-let leg_ik_right = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
-    root: [0.034, 0.200, 0.010],
-    target: [0.032, 0.157, 0.025],
-    pole: [0.042, 0.178, -0.025],
-    upper_length: 0.026,
-    lower_length: 0.024
-});
-let wing_ik_left = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
-    root: [-0.052, 0.308, 0.032],
-    target: [-0.034, 0.174, -0.058],
-    pole: [-0.088, 0.265, -0.020],
-    upper_length: 0.082,
-    lower_length: 0.092
-});
-let wing_ik_right = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
-    root: [0.052, 0.308, 0.032],
-    target: [0.034, 0.174, -0.058],
-    pole: [0.088, 0.265, -0.020],
-    upper_length: 0.082,
-    lower_length: 0.092
-});
-let nla_kookaburra_ethogram = capability.invoke("hypermedia.kinetics.evaluate_nla_channelbag", {
-    strips: [
-        {
-            name: "territorial_laugh_chorus_bill_skyward_tail_cock",
-            start_time: 0.0,
-            end_time: 1.0,
-            weight: 1.0,
-            blend_mode: "replace",
-            start_val: [0.0, 0.04, 0.05],
-            end_val: [0.0, 0.72, 0.78],
-            transition: "cubic"
-        },
-        {
-            name: "prey_bashing_lateral_cervical_strike",
-            start_time: 0.15,
-            end_time: 0.65,
-            weight: 0.55,
-            blend_mode: "add",
-            start_val: [-1.10, -0.35, 0.0],
-            end_val: [1.10, -0.35, 0.0],
-            transition: "sine"
-        },
-        {
-            name: "folded_to_spread_wing_launch",
-            start_time: 0.70,
-            end_time: 1.0,
-            weight: 0.85,
-            blend_mode: "add",
-            start_val: [0.0, 0.0, 0.0],
-            end_val: [0.0, 0.32, 1.15],
-            transition: "cubic"
-        }
-    ],
-    eval_time: 0.35
-});
-let fauna_rig = capability.invoke("hypermedia.kinetics.rig_biomechanical_archetype", {
-    archetype: "avian",
-    macro_state: "idle",
-    speed_m_s: 0.0,
-    turn_rate_rad_s: 0.02,
-    dt_sec: 0.033,
-    head_pitch: 0.06,
-    tail_pitch: -0.38,
-    emit_emf_qac: false
-});
-
-// Plumage PBR Maps + Chiang Feather Barbule Structural Azure/Melanin BSDF + Topology/BVH 10D Compilation
-let plumage_maps = capability.invoke("hypermedia.surface.synthesize_maps", {
-    side: 256,
-    seed: 1302,
-    tint: [0.22, 0.56, 0.80],
-    contrast: 0.40,
-    relief: 0.004,
-    bands: [42, 6],
-    band_strength: 0.44,
-    roughness: 0.34,
-    metallic: 0.12
-});
-let plumage_pbr_set = capability.invoke("hypermedia.surface.pack_pbr_set", {
-    colour: plumage_maps.colour,
-    normal: plumage_maps.normal,
-    orm: plumage_maps.orm
-});
-let feather_bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
-    closure: "chiang_hair",
-    base_color: [0.22, 0.56, 0.80],
-    roughness: 0.34,
-    metallic: 0.08,
-    ior: 1.56,
-    coat_weight: 0.15,
-    thin_film_nm: 465.0,
-    preview_size: 128
-});
-let feather_bsdf_png = capability.invoke("hypermedia.radiance.encode_rgba_png", {
-    image: feather_bsdf.preview_rgba
-});
-let pbr_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
-    mesh: m_axial_breast_belly,
-    albedo: plumage_maps.colour,
-    topology: true,
-    spatial_index: true,
-    camera_position: [0.75, 0.36, 0.85],
-    camera_target: [0.0, 0.25, 0.01],
-    camera_up: [0.0, 1.0, 0.0],
-    camera_fov: 38.0,
-    camera_near: 0.05
-});
-
-// Heterothermic Endothermic Core (39.2 C active / 28.6 C nocturnal torpor, 1.12 W BMR) & Syrinx/Pectoral .emf
-let kookaburra_emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
-    origin: [-0.22, 0.02, -0.20],
-    voxel_size: 0.04,
-    grid_dims: [2, 2, 2],
-    epoch_s: 1700000000.0,
-    sources: [
-        { position: [ 0.00, 0.26,  0.02], e_amplitude: [240.0, 38.0, 68.0], wavelength_nm: 660.0, phase: 0.00, stokes: [0.20, 0.0, 0.0] },
-        { position: [ 0.00, 0.32,  0.04], e_amplitude: [210.0, 44.0, 74.0], wavelength_nm: 625.0, phase: 0.18, stokes: [0.18, 0.02, 0.0] },
-        { position: [ 0.00, 0.39,  0.05], e_amplitude: [185.0, 32.0, 52.0], wavelength_nm: 590.0, phase: 0.32, stokes: [0.16, 0.0, 0.0] },
-        { position: [-0.06, 0.25,  0.00], e_amplitude: [165.0, 28.0, 48.0], wavelength_nm: 465.0, phase: 0.45, stokes: [0.14, 0.06, 0.0] },
-        { position: [ 0.06, 0.25,  0.00], e_amplitude: [165.0, 28.0, 48.0], wavelength_nm: 465.0, phase: 0.45, stokes: [0.14, 0.06, 0.0] }
-    ]
-});
-let spectral_slice = capability.invoke("hypermedia.electromagnetics.render_spectral_slice", {
-    emf: kookaburra_emf,
-    axis: "x",
-    slice_index: 5,
-    width: 256,
-    height: 256,
-    exposure: 0.0020
-});
-let spectral_png = capability.invoke("hypermedia.radiance.encode_rgba_png", {
-    image: spectral_slice
-});
-
-// Dual-Voice Tracheobronchial Syrinx Laughing Chorus Cadence (650-3200 Hz) -> .qac
 let raw_chuckle_low = capability.invoke("hypermedia.acoustics.synthesize_tone", {
     frequency: 720.0,
     sample_rate: 48000,
@@ -1355,17 +1205,186 @@ let kookaburra_qac = capability.invoke("hypermedia.acoustics.encode_aac", {
     cue_profile: "acoustic_pcm_stft_hoa_modal_v1"
 });
 
-let mut asset = {files: [
-    {key: "dacelo-novaeguineae.10d", resource: assembly.container_10d},
-    {key: "dacelo-novaeguineae-pbr.10d", resource: pbr_10d},
-    {key: "dacelo-novaeguineae-field.emf", resource: kookaburra_emf},
-    {key: "dacelo-novaeguineae-call.qac", resource: kookaburra_qac},
-    {key: "turnaround.png", resource: assembly.turntable_png},
-    {key: "blueprint.svg", resource: assembly.blueprint_svg},
-    {key: "spectral-slice.png", resource: spectral_png},
-    {key: "plumage-colour.png", resource: plumage_pbr_set.colour},
-    {key: "plumage-normal.png", resource: plumage_pbr_set.normal},
-    {key: "plumage-orm.png", resource: plumage_pbr_set.orm},
-    {key: "feather-bsdf.png", resource: feather_bsdf_png},
-    {key: "rig-packet.json", resource: fauna_rig.small_llm_packet_resource}
-]};
+let frame_mesh = capability.invoke("hypermedia.manifold.simplify", {
+    mesh: assembly.mesh, mode: "decimate", target_triangles: 4800, max_error: 0.0036
+});
+let unwrapped = capability.invoke("hypermedia.surface.unwrap_slim", {
+    mesh: frame_mesh, iterations: 4
+});
+let mikkt = capability.invoke("hypermedia.surface.compute_mikktspace", {
+    mesh: frame_mesh, uvs: unwrapped.uvs
+});
+let surface_maps = capability.invoke("hypermedia.surface.synthesize_maps", {
+    side: 512, seed: 17095, tint: [0.580, 0.480, 0.380], contrast: 0.28, relief: 0.004,
+    bands: [28, 4], band_strength: 0.34, roughness: 0.48, metallic: 0.0
+});
+let surface_pbr_set = capability.invoke("hypermedia.surface.pack_pbr_set", {
+    colour: surface_maps.colour, normal: surface_maps.normal, orm: surface_maps.orm
+});
+let bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
+    closure: "principled_v2", base_color: [0.580, 0.480, 0.380],
+    roughness: 0.48, metallic: 0.0, ior: 1.5, coat_weight: 0.0, thin_film_nm: 0.0
+});
+
+let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
+    mesh: frame_mesh,
+    source_10d: unwrapped.container_10d,
+    tangents: mikkt.tangents,
+    bsdf_graph: bsdf.bsdf_json,
+    colour_map: surface_pbr_set.colour,
+    normal_map: surface_pbr_set.normal,
+    orm_map: surface_pbr_set.orm,
+    albedo: surface_maps.colour,
+    entity_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae",
+    topology: true,
+    spatial_index: true
+});
+
+// Zoological Axial + Appendicular SKL2 Biomechanical Rig
+let skl2 = capability.invoke("hypermedia.kinetics.compile_skl2_rig", {
+    source: pbr_base,
+    joints: [
+        { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_pelvis_root", swing_twist_rad: [0.45, 0.45, -0.35, 0.35], solver_regime: 0, bone_length_m: 0.105, segment_mass_kg: 0.1292, epistemic_tier: 1, confidence_q8: 245 },
+        { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_thoracic_spine", parent: 0, swing_twist_rad: [0.35, 0.35, -0.25, 0.25], solver_regime: 0, bone_length_m: 0.1204, segment_mass_kg: 0.0952, epistemic_tier: 1, confidence_q8: 242 },
+        { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_cervical_neck", parent: 1, swing_twist_rad: [0.65, 0.65, -0.50, 0.50], solver_regime: 0, bone_length_m: 0.0774, segment_mass_kg: 0.034, epistemic_tier: 1, confidence_q8: 240 },
+        { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_cranium_jaw", parent: 2, swing_twist_rad: [0.55, 0.55, -0.45, 0.45], solver_regime: 0, bone_length_m: 0.0602, segment_mass_kg: 0.0272, epistemic_tier: 1, confidence_q8: 240 },
+        { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_appendage_left", parent: 0, swing_twist_rad: [0.85, 0.65, -0.35, 0.35], solver_regime: 0, bone_length_m: 0.189, segment_mass_kg: 0.0204, epistemic_tier: 1, confidence_q8: 238 },
+        { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_appendage_right", parent: 0, swing_twist_rad: [0.85, 0.65, -0.35, 0.35], solver_regime: 0, bone_length_m: 0.189, segment_mass_kg: 0.0204, epistemic_tier: 1, confidence_q8: 238 },
+        { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_caudal_tail", parent: 0, swing_twist_rad: [0.55, 0.55, -0.35, 0.35], solver_regime: 1, bone_length_m: 0.1032, segment_mass_kg: 0.0136, epistemic_tier: 1, confidence_q8: 235 }
+    ]
+});
+
+let rig_binds = [
+    { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_pelvis_root", world_position_m: [0.0, 0.189, -0.0516], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_thoracic_spine", world_position_m: [0.0, 0.2184, 0.043], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_cervical_neck", world_position_m: [0.0, 0.2856, 0.1032], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_cranium_jaw", world_position_m: [0.0, 0.336, 0.1462], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_appendage_left", world_position_m: [-0.072, 0.063, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_appendage_right", world_position_m: [0.072, 0.063, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_caudal_tail", world_position_m: [0.0, 0.147, -0.1505], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] }
+];
+
+let base_skin = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 0.129, actor_group_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_pelvis_root", context_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae"
+});
+
+let skinned = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 0.129, actor_group_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_pelvis_root", context_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae",
+    morph_targets: [
+        {
+            iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#morph_respiratory_ribcage_expansion",
+            deltas: [
+                { vertex: 0, position_m: [0.0072, 0.0084, 0.0] },
+                { vertex: 1, position_m: [-0.0072, 0.0084, 0.0] }
+            ]
+        },
+        {
+            iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#morph_forage_graze_posture",
+            deltas: [
+                { vertex: 2, position_m: [0.0, -0.0336, 0.0172] },
+                { vertex: 3, position_m: [0.0, -0.0252, 0.0] }
+            ]
+        },
+        {
+            iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#morph_vocal_gular_call",
+            deltas: [
+                { vertex: 4, position_m: [0.0, 0.0126, 0.0086] }
+            ]
+        }
+    ]
+});
+
+let pheno_female = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 2, step_s: 0.01, mass_kg: 0.2992, rest_height_m: 0.42, pivot_m: [0.0, 0.0, 0.0],
+    initial_spring_displacement_m: -0.0084, initial_spring_velocity_m_s: 0.0
+});
+let pheno_male = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 2, step_s: 0.01, mass_kg: 0.3808, rest_height_m: 0.42, pivot_m: [0.0, 0.0, 0.0],
+    initial_spring_displacement_m: 0.0105, initial_spring_velocity_m_s: 0.0
+});
+
+let eont_10d = capability.invoke("qualia.manifold.compile_ssm1_and_eont_affordances", {
+    source: skl2.container_10d,
+    taxon_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae",
+    envelope: { length_m: [0.0001, 1.29], width_m: [0.0001, 0.72], height_m: [0.0001, 1.26], mass_kg: [1e-06, 1.02] },
+    frame_mass_kg: 0.34,
+    phenotypes: [
+        { mesh: base_skin.mesh, mass_kg: 0.34 },
+        { mesh: pheno_female.mesh, mass_kg: 0.2992 },
+        { mesh: pheno_male.mesh, mass_kg: 0.3808 }
+    ],
+    mode_count: 2,
+    affordances: [
+        { action_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#act_locomote_and_forage", anchor_joint_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_pelvis_root", capability_iri: "https://ecopunk.org/ontology/biosphere#TerrestrialOrArborealLocomotion", topic_iri: "https://ecopunk.org/topic/fauna_locomotion", category: "physical" },
+        { action_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#act_graze_or_perch", anchor_joint_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_cranium_jaw", capability_iri: "https://ecopunk.org/ontology/biosphere#TrophicGrazeOrPerch", topic_iri: "https://ecopunk.org/topic/herbivore_bite_impulse", category: "biological" },
+        { action_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#act_acoustic_vocalization", anchor_joint_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#joint_cervical_neck", capability_iri: "https://ecopunk.org/ontology/biosphere#BioacousticCall", topic_iri: "https://ecopunk.org/topic/fauna_vocalization", category: "sensing" }
+    ],
+    developmental_keyframes: [
+        { age_days: 1.0, stage: 0, crown_scale: 0.14, trunk_scale: 0.14, lai_multiplier: 0.10 },
+        { age_days: 60.0, stage: 1, crown_scale: 0.48, trunk_scale: 0.50, lai_multiplier: 0.55 },
+        { age_days: 730.0, stage: 2, crown_scale: 1.00, trunk_scale: 1.00, lai_multiplier: 1.00 },
+        { age_days: 3285.0, stage: 3, crown_scale: 0.96, trunk_scale: 0.98, lai_multiplier: 0.85 },
+        { age_days: 4000.0, stage: 4, crown_scale: 0.92, trunk_scale: 0.92, lai_multiplier: 0.05 }
+    ]
+});
+
+let gtop_res = capability.invoke("qualia.topology.harbour_gtop_geometry_graphs", {
+    source: base_skin.mesh,
+    geometry_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#gtop",
+    metric_regime: "Euclidean",
+    graphs: [
+        {
+            graph_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#foot_perch_and_foraging_sockets",
+            role: "SemanticOverlay",
+            morphology: "DirectedMultigraph",
+            anchors: [
+                { domain: "Vertex", cell_index: 0 },
+                { domain: "Vertex", cell_index: 1 },
+                { domain: "Vertex", cell_index: 2 }
+            ],
+            edges: []
+        }
+    ]
+});
+
+let lod1_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 1400, max_error: 0.0072 });
+let lod2_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 450, max_error: 0.0192 });
+let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod1_mesh, albedo: surface_maps.colour, entity_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#lod1", topology: true, spatial_index: true });
+let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod2_mesh, albedo: surface_maps.colour, entity_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae#lod2", topology: true, spatial_index: true });
+
+let substrate_m64 = capability.invoke("hypermedia.geodesy.compile_m64", {
+    origin_lat_lon: [-35.32, 148.96], base_elevation_m: 555.0, grid_side: 16, record_mode: "strata",
+    strokes: [{ op: "smooth", x: 8.0, y: 8.0, radius: 6.5, strength: 0.25, falloff: "gaussian" }]
+});
+
+let field_emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-0.144, -0.02, -0.258], voxel_size: 0.1505, grid_dims: [3, 3, 3], epoch_s: 1732060800.0,
+    sources: [
+        { position: [0.0, 0.21, 0.0], e_amplitude: [28.0, 12.0, 18.0], wavelength_nm: 9800.0, phase: 0.0, stokes: [0.16, 0.0, 0.0] },
+        { position: [0.0, 0.315, 0.1075], e_amplitude: [18.0, 8.0, 12.0], wavelength_nm: 9600.0, phase: 0.2, stokes: [0.12, 0.0, 0.0] }
+    ],
+    constitutive: { epsilon_r: 42.0, mu_r: 1.0, conductivity_s_per_m: 0.52, model: "metabolic_bioelectric_thermal_plume", label: "Dacelo novaeguineae (Hermann, 1783) metabolic & bioelectric EMF" }
+});
+let spectral_slice = capability.invoke("hypermedia.electromagnetics.render_spectral_slice", { emf: field_emf, axis: "x", slice_index: 1, width: 256, height: 256, exposure: 0.25 });
+let spectral_slice_png = capability.invoke("hypermedia.radiance.encode_rgba_png", { image: spectral_slice });
+
+let mut asset = { files: [
+    { key: "dacelo-novaeguineae.10d", resource: eont_10d.container_10d },
+    { key: "dacelo-novaeguineae-pbr.10d", resource: eont_10d.container_10d },
+    { key: "dacelo-novaeguineae-skinned.10d", resource: skinned.container_10d },
+    { key: "lods/lod0.10d", resource: skinned.container_10d },
+    { key: "lods/lod1.10d", resource: lod1_10d },
+    { key: "lods/lod2.10d", resource: lod2_10d },
+    { key: "dacelo-novaeguineae-gtop.q42", resource: gtop_res.gtop },
+    { key: "dacelo-novaeguineae-substrate.m64", resource: substrate_m64 },
+    { key: "dacelo-novaeguineae-field.emf", resource: field_emf },
+    { key: "dacelo-novaeguineae-call.qac", resource: kookaburra_qac },
+    { key: "turnaround.png", resource: assembly.turntable_png },
+    { key: "blueprint.svg", resource: assembly.blueprint_svg },
+    { key: "spectral-slice.png", resource: spectral_slice_png },
+    { key: "pelage-albedo.png", resource: surface_pbr_set.colour },
+    { key: "pelage-normal.png", resource: surface_pbr_set.normal },
+    { key: "pelage-orm.png", resource: surface_pbr_set.orm }
+] };

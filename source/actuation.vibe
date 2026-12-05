@@ -1,217 +1,43 @@
-module <https://intenteco.org/dacelo-novaeguineae/actuation>;
-import "vibe:0.1/math" as m;
-import "vibe:0.3/nquin" as nquin;
-
+import "vibe:0.1/math" as math;
 requires [capability("capability.invoke")];
 
-// Dacelo novaeguineae (Hermann, 1783) — Laughing Kookaburra Runtime Actuation & Ethogram
-// Implements InstanceState64 ontogenetic stages (hollow_nestling, fledgling_short_bill,
-// helper_subadult, adult_female_buff_rump, adult_male_blue_rump), upright sit-and-wait
-// perch scan, territorial dawn/dusk laughing chorus (head skyward + tail cocking),
-// lateral prey-bashing strike, woodland flapping flight, and heterothermic/syrinx aura hooks.
+// Dacelo novaeguineae (Hermann, 1783) (Laughing Kookaburra) — Ground/Perch IK, Locomotion, Grazing/Foraging & Tiny-LLM Observation Bridge
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
 
-let parity = nquin.wire.compute_wire_parity([68, 110, 111, 118, 65]);
-
-// Resolve deterministic InstanceState64 ontogenetic stage and morphometric bounds
-pure fn resolve_instance_state64(
-    seed: i64,
-    ontogenetic_age_norm: f64,
-    site_vigor: f64,
-    sex_dimorphism_flag: i64,
-    blue_rump_expression: f64,
-    plumage_wear_01: f64,
-    crest_erection_01: f64
-) -> Record {
-    let age = m.clamp(ontogenetic_age_norm, 0.0, 1.0);
-    let vigor = m.clamp(site_vigor, 0.50, 1.25);
-
-    if age < 0.18 {
-        return {
-            stage_id: "hollow_nestling",
-            age_norm: age,
-            height_scale: (0.22 + (age / 0.18) * 0.36) * vigor,
-            independent_flight: false,
-            blue_rump_expression: 0.0,
-            plumage_wear_01: m.clamp(plumage_wear_01, 0.0, 1.0),
-            crest_erection_01: m.clamp(crest_erection_01, 0.0, 1.0),
-            seed: seed
-        };
-    };
-    if age < 0.36 {
-        let t = (age - 0.18) / 0.18;
-        return {
-            stage_id: "fledgling_short_bill",
-            age_norm: age,
-            height_scale: (0.58 + t * 0.26) * vigor,
-            independent_flight: true,
-            blue_rump_expression: 0.05,
-            plumage_wear_01: m.clamp(plumage_wear_01, 0.0, 1.0),
-            crest_erection_01: m.clamp(crest_erection_01, 0.0, 1.0),
-            seed: seed
-        };
-    };
-    if age < 0.58 {
-        let t = (age - 0.36) / 0.22;
-        return {
-            stage_id: "helper_subadult",
-            age_norm: age,
-            height_scale: (0.84 + t * 0.12) * vigor,
-            independent_flight: true,
-            blue_rump_expression: m.clamp(blue_rump_expression * 0.65, 0.0, 1.0),
-            plumage_wear_01: m.clamp(plumage_wear_01, 0.0, 1.0),
-            crest_erection_01: m.clamp(crest_erection_01, 0.0, 1.0),
-            seed: seed
-        };
-    };
-
-    let t = (age - 0.58) / 0.42;
-    if sex_dimorphism_flag == 1 {
-        return {
-            stage_id: "adult_male_blue_rump",
-            age_norm: age,
-            height_scale: (0.90 + t * 0.14) * vigor,
-            independent_flight: true,
-            blue_rump_expression: m.clamp(m.max(blue_rump_expression, 0.78), 0.0, 1.0),
-            plumage_wear_01: m.clamp(plumage_wear_01, 0.0, 1.0),
-            crest_erection_01: m.clamp(crest_erection_01, 0.0, 1.0),
-            seed: seed
-        };
-    };
-
+pure fn on_spawn(terrain_y: f64, terrain_slope_x: f64, sex_morph_index: f64, age_days: f64) {
+    let scale = clamp(0.18 + 0.82 * clamp(age_days / 730.0, 0.0, 1.0), 0.18, 1.05);
     return {
-        stage_id: "adult_female_buff_rump",
-        age_norm: age,
-        height_scale: (0.94 + t * 0.18) * vigor,
-        independent_flight: true,
-        blue_rump_expression: m.clamp(blue_rump_expression * 0.15, 0.0, 0.25),
-        plumage_wear_01: m.clamp(plumage_wear_01, 0.0, 1.0),
-        crest_erection_01: m.clamp(crest_erection_01, 0.0, 1.0),
-        seed: seed
+        foot_contact_y: terrain_y,
+        pelvis_pitch_rad: clamp(terrain_slope_x * 0.45, -0.35, 0.35),
+        ssm1_sex_dimorphism_pc0: (sex_morph_index - 0.5) * 0.8,
+        developmental_scale: scale
     };
 }
 
-// Evaluate sit-and-wait pounce & prey-bashing strike dynamics (cervical whip + craniofacial shock absorption)
-pure fn evaluate_prey_bash_kinematics(strike_effort_01: f64, prey_mass_kg: f64) -> Record {
-    let effort = m.clamp(strike_effort_01, 0.0, 1.0);
-    let mass = m.clamp(prey_mass_kg, 0.002, 0.18);
-    let cervical_whip_rad_s = 14.5 * effort / (1.0 + 2.4 * mass);
-    let branch_impact_n = 28.0 * effort * (0.45 + 3.2 * mass);
+pure fn on_tick(speed_ms: f64, time_s: f64, foraging_active: f64, vocalizing: f64) {
+    let two_pi = 6.283185307179586;
+    let breath = 0.5 + 0.5 * math.sin(two_pi * 0.45 * time_s);
+    let stride = clamp(speed_ms / 3.5, 0.0, 1.0) * math.sin(two_pi * 2.1 * time_s);
     return {
-        cervical_whip_rad_s: cervical_whip_rad_s,
-        branch_impact_n: branch_impact_n,
-        tomial_grip_n: 34.0 * effort
+        morph_respiratory_ribcage_expansion: breath * 0.35,
+        morph_forage_graze_posture: clamp(foraging_active, 0.0, 1.0),
+        morph_vocal_gular_call: clamp(vocalizing, 0.0, 1.0),
+        limb_stride_swing_rad: stride * 0.55
     };
 }
 
-// Locomotor & behavioral state machine (perch scan, laugh chorus, prey-bashing, woodland flight)
-effect fn step_pulse(
-    speed_m_s: f64,
-    turn_rate_rad_s: f64,
-    chorus_01: f64,
-    prey_strike_01: f64,
-    dt_sec: f64,
-    state64: Record
-) budget(steps: 5000) -> Record {
-    let spd = m.clamp(speed_m_s, 0.0, 12.5);
-    let chorus = m.clamp(chorus_01, 0.0, 1.0);
-    let strike = m.clamp(prey_strike_01, 0.0, 1.0);
-
-    let mut behavior_mode = "sit_and_wait_perch_scan";
-    let mut macro_state = "idle";
-    let mut cervical_pitch = 0.06;
-    let mut tail_cock_pitch = -0.38;
-    let mut bill_gape_01 = 0.02;
-
-    if !state64.independent_flight {
-        behavior_mode = "hollow_nestling_shelter";
-        macro_state = "idle";
-        cervical_pitch = 0.12;
-        tail_cock_pitch = -0.10;
-        bill_gape_01 = 0.45;
-    } else if spd >= 3.2 {
-        behavior_mode = "direct_woodland_flap_glide";
-        macro_state = "sprint";
-        cervical_pitch = -0.12;
-        tail_cock_pitch = 0.04;
-        bill_gape_01 = 0.04;
-    } else if strike > 0.55 {
-        behavior_mode = "prey_bashing_lateral_strike";
-        macro_state = "foraging";
-        cervical_pitch = -0.35;
-        tail_cock_pitch = -0.15;
-        bill_gape_01 = 0.22;
-    } else if chorus > 0.50 {
-        behavior_mode = "territorial_laugh_chorus";
-        macro_state = "idle";
-        cervical_pitch = 0.72;
-        tail_cock_pitch = 0.78;
-        bill_gape_01 = 0.68;
-    };
-
-    let rig_step = capability.invoke("hypermedia.kinetics.rig_biomechanical_archetype", {
-        archetype: "avian",
-        macro_state: macro_state,
-        speed_m_s: spd,
-        turn_rate_rad_s: m.clamp(turn_rate_rad_s, -2.5, 2.5),
-        dt_sec: m.clamp(dt_sec, 0.001, 0.1),
-        head_pitch: cervical_pitch,
-        tail_pitch: tail_cock_pitch,
-        emit_emf_qac: false
-    });
-
-    let nla = capability.invoke("hypermedia.kinetics.evaluate_nla_channelbag", {
-        strips: [
-            {
-                name: "perch_scan_to_laugh_chorus",
-                start_time: 0.0,
-                end_time: 1.0,
-                weight: 1.0,
-                blend_mode: "replace",
-                start_val: [0.0, cervical_pitch, tail_cock_pitch],
-                end_val: [0.0, 0.72, 0.78],
-                transition: "cubic"
-            }
-        ],
-        eval_time: chorus
-    });
-
-    let bash = evaluate_prey_bash_kinematics(strike, 0.028);
-
+pure fn summarize_observation(satiety_01: f64, hydration_01: f64, social_flock_count: f64) {
     return {
-        behavior_mode: behavior_mode,
-        macro_state: macro_state,
-        cervical_pitch_rad: cervical_pitch,
-        tail_cock_pitch_rad: tail_cock_pitch,
-        bill_gape_01: bill_gape_01,
-        prey_bash: bash,
-        nla_eval: nla,
-        rig: rig_step
+        taxon_iri: "https://ecopunk.org/entity/taxa/dacelo-novaeguineae",
+        domestication_status: "wild_indigenous",
+        satiety_01: satiety_01,
+        hydration_01: hydration_01,
+        social_flock_count: social_flock_count
     };
 }
 
-// Aura hook: heterothermic bio-thermal IR (39.2 C active / 28.6 C nocturnal torpor, 1.12 W BMR) & syrinx chorus (650-3200 Hz)
-effect fn evaluate_aura(
-    bmr_watts: f64,
-    body_temp_c: f64,
-    chorus_01: f64
-) budget(steps: 2000) -> Record {
-    let metabolic_gain = m.clamp(bmr_watts / 1.12, 0.4, 2.2);
-    let chorus_active = chorus_01 > 0.45;
-    let chorus_amp = if chorus_active { 0.88 } else { 0.0 };
-
-    return {
-        body_temp_c: body_temp_c,
-        bmr_watts: bmr_watts,
-        ir_wavelength_nm: 9320.0,
-        metabolic_gain: metabolic_gain,
-        laugh_chorus_active: chorus_active,
-        laugh_chorus_amplitude: chorus_amp,
-        call_fundamental_hz: 720.0,
-        call_band_hz: [650.0, 3200.0]
-    };
-}
-
-// Default pulse / aura verification binding for adult male blue-rump territorial perch chorus
-let default_state64 = resolve_instance_state64(1302, 0.82, 1.0, 1, 0.92, 0.06, 0.42);
-let pulse = step_pulse(0.0, 0.02, 0.65, 0.10, 0.033, default_state64);
-let aura = evaluate_aura(1.12, 39.2, 0.65);
+let sample = on_tick(1.2, 0.8, 1.0, 0.0);
